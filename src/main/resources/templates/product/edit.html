@@ -1,0 +1,46 @@
+<html xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{_layout}">
+
+<div layout:fragment="content">
+
+<h3>Edit Product</h3>
+
+<form th:action="@{/products/edit}"
+th:object="${product}"
+method="post"
+enctype="multipart/form-data">
+
+<input type="hidden" th:field="*{id}">
+
+Name
+<input type="text" th:field="*{name}" class="form-control">
+
+Price
+<input type="number" th:field="*{price}" class="form-control">
+
+Image
+<input type="file" name="imageProduct" class="form-control">
+
+<img th:if="${product.image!=null}"
+th:src="@{'/images/'+${product.image}}"
+width="150">
+
+Category
+<select th:field="*{category.id}" class="form-control">
+
+<option th:each="c : ${categories}"
+th:value="${c.id}"
+th:text="${c.name}">
+</option>
+
+</select>
+
+<br>
+
+<button class="btn btn-success">Update</button>
+
+</form>
+
+</div>
+</html>
